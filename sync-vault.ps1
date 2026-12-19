@@ -25,6 +25,7 @@ robocopy $dest $folder /E /XF "index.md" "Monster-Hunter-DnD-vault.zip" /NFL /ND
 if ($LASTEXITCODE -ge 8) { throw "robocopy (zip staging) failed ($LASTEXITCODE)" }
 $zip = Join-Path $dest "Monster-Hunter-DnD-vault.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
-tar -a -c -f $zip -C $stage "Monster-Hunter-DnD"
+& "$env:SystemRoot\System32\tar.exe" -a -c -f $zip -C $stage "Monster-Hunter-DnD"
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path $zip)) { throw "zip creation failed" }
 Remove-Item $stage -Recurse -Force
 Write-Host "Synced vault -> $dest"
